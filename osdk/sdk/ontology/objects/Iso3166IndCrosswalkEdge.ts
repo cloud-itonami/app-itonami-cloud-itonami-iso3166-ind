@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryPhase } from './MarketEntryPhase.js';
+import type { Iso3166IndConceptNode } from './Iso3166IndConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GovernanceDirective {
+export namespace Iso3166IndCrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'directiveId'
-    | 'directiveType'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isAcknowledged'
-    | 'issuedAt'
-    | 'phaseId'
-    | 'rationale'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly phase: $SingleLinkAccessor<MarketEntryPhase>;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166IndConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,15 +58,9 @@ export namespace GovernanceDirective {
     /**
      *   property status: active
      *
-     *   display name: 'DirectiveId'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly directiveId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'DirectiveType'
-     */
-    readonly directiveType: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +82,33 @@ export namespace GovernanceDirective {
     /**
      *   property status: active
      *
-     *   display name: 'IsAcknowledged'
+     *   display name: 'MappingRelation'
      */
-    readonly isAcknowledged: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IssuedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly issuedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Rationale'
+     *   display name: 'TargetConceptCode'
      */
-    readonly rationale: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace GovernanceDirective {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GovernanceDirective, GovernanceDirective.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166IndCrosswalkEdge, Iso3166IndCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernanceDirective.Props = keyof GovernanceDirective.Props,
-  > = $Osdk.Instance<GovernanceDirective, OPTIONS, K>;
+    K extends keyof Iso3166IndCrosswalkEdge.Props = keyof Iso3166IndCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166IndCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernanceDirective.Props = keyof GovernanceDirective.Props,
+    K extends keyof Iso3166IndCrosswalkEdge.Props = keyof Iso3166IndCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GovernanceDirective extends $ObjectTypeDefinition {
+export interface Iso3166IndCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GovernanceDirective';
-  primaryKeyApiName: 'directiveId';
+  apiName: 'Iso3166IndCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GovernanceDirective.ObjectSet;
-    props: GovernanceDirective.Props;
-    linksType: GovernanceDirective.Links;
-    strictProps: GovernanceDirective.StrictProps;
-    requiredProps: 'directiveId';
-    apiName: 'GovernanceDirective';
-    description: 'A directive issued by the market-entry compliance governor to enforce policy or trigger remediation.';
-    displayName: 'Governance Directive';
+    objectSet: Iso3166IndCrosswalkEdge.ObjectSet;
+    props: Iso3166IndCrosswalkEdge.Props;
+    linksType: Iso3166IndCrosswalkEdge.Links;
+    strictProps: Iso3166IndCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166IndCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-IND concepts to external registries.';
+    displayName: 'ISO3166-IND Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,30 @@ export interface GovernanceDirective extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      phase: $ObjectMetadata.Link<MarketEntryPhase, false>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166IndConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'directiveId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,15 +193,9 @@ export interface GovernanceDirective extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DirectiveId'
+       *   display name: 'CrosswalkEdgeId'
        */
-      directiveId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DirectiveType'
-       */
-      directiveType: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +217,33 @@ export interface GovernanceDirective extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsAcknowledged'
+       *   display name: 'MappingRelation'
        */
-      isAcknowledged: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IssuedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Rationale'
+       *   display name: 'TargetConceptCode'
        */
-      rationale: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface GovernanceDirective extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.GovernanceDirective';
+    rid: 'ri.Iso3166IndCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'directiveId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GovernanceDirective = {
+export const Iso3166IndCrosswalkEdge = {
   type: 'object',
-  apiName: 'GovernanceDirective',
+  apiName: 'Iso3166IndCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'directiveId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GovernanceDirective',
+    rid: 'ri.Iso3166IndCrosswalkEdge',
   },
-} satisfies GovernanceDirective & { internalDoNotUseMetadata: { rid: string } } as GovernanceDirective;
+} satisfies Iso3166IndCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166IndCrosswalkEdge;
